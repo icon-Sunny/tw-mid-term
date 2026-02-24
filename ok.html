@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products</title>
+<style>
+    table{
+        width:100%;
+        border-collapse:collapse;
+    }
+    td{
+        width:20%;
+        padding:10px;
+    }
+    img{
+    width:40px;
+     height:70px;
+     padding:10px;
+    }
+    #ok{
+        text-align:center;
+    display:flex;
+
+    }
+    div{
+        height:150px;
+        width:200px;
+        justify-content:center;
+        border-color:black;
+        border-width:2px;
+         }    
+
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
+</head>
+
+<body>
+
+<table border="1">
+    <tbody id="ok"></tbody>
+</table>
+<script>
+axios.get("https://dummyjson.com/products")
+  .then(response => {
+      gentable(response.data.products);
+  })
+  .catch(error=>{ 
+      console.error("Error", error);
+  });
+
+function gentable(products){
+
+
+    var tbody=document.getElementById("ok");
+    tbody.innerHTML=""; 
+
+    products.forEach(product=>{
+       var newtr=document.createElement("tr");
+    var datatitle=document.createElement("td");
+    datatitle.innerHTML=product.title;
+        
+       var imgTd=document.createElement("td");
+        var img=document.createElement("img");
+        img.src=product.thumbnail;
+       imgTd.appendChild(img);
+
+     var btnTd=document.createElement("td");
+        var nbtn=document.createElement("button");
+     nbtn.innerText="Show ";
+    
+       btnTd.appendChild(nbtn);
+        newtr.appendChild(datatitle);
+        newtr.appendChild(imgTd);
+        newtr.appendChild(btnTd);
+
+           tbody.appendChild(newtr);
+
+
+        nbtn.addEventListener("click", function(){
+            alert(product.description);
+
+            // var datashow=document.createElement("div");
+            // datashow.innerText=product.description;
+            // document.body.appendChild(datashow);
+            
+        });
+
+    });
+}
+
+</script>
+
+</body>
+</html>
